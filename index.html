@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Texto Instructivo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffd1dc 0%, #ffebee 100%);
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            display: none;
+            padding: 60px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Slide 1 - Portada */
+        #slide1 {
+            background: linear-gradient(135deg, #ffd1dc 0%, #ffe4e9 50%, #e1bee7 100%);
+            text-align: center;
+        }
+
+        #slide1 h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 5em;
+            font-weight: 700;
+            color: #d81b60;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        #slide1 .subtitle {
+            font-size: 2em;
+            color: #8e24aa;
+            font-weight: 500;
+        }
+
+        #slide1 .icon {
+            font-size: 120px;
+            margin: 40px 0;
+        }
+
+        /* Slide 2 */
+        #slide2 {
+            background: linear-gradient(135deg, #b3e5fc 0%, #e1f5fe 100%);
+        }
+
+        #slide2 .content {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            max-width: 900px;
+        }
+
+        #slide2 h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.5em;
+            color: #0277bd;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        #slide2 p {
+            font-size: 1.5em;
+            color: #333;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        #slide2 .icon {
+            text-align: center;
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        /* Slide 3 */
+        #slide3 {
+            background: linear-gradient(135deg, #c8e6c9 0%, #e8f5e9 100%);
+        }
+
+        #slide3 .content {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            max-width: 1000px;
+        }
+
+        #slide3 h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.2em;
+            color: #388e3c;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        #slide3 ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        #slide3 li {
+            font-size: 1.4em;
+            color: #333;
+            margin-bottom: 25px;
+            padding-left: 50px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        #slide3 li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #66bb6a;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        /* Slide 4 */
+        #slide4 {
+            background: linear-gradient(135deg, #fff9c4 0%, #fff59d 100%);
+        }
+
+        #slide4 .content {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            max-width: 1000px;
+        }
+
+        #slide4 h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3em;
+            color: #f57c00;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        #slide4 .structure-item {
+            background: #fffde7;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #fbc02d;
+        }
+
+        #slide4 .structure-item h3 {
+            color: #f57c00;
+            font-size: 1.6em;
+            margin-bottom: 10px;
+        }
+
+        #slide4 .structure-item p {
+            color: #555;
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+
+        /* Slide 5 */
+        #slide5 {
+            background: linear-gradient(135deg, #f8bbd0 0%, #fce4ec 100%);
+        }
+
+        #slide5 .content {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            max-width: 1000px;
+        }
+
+        #slide5 h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3em;
+            color: #c2185b;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        #slide5 .structure-item {
+            background: #fce4ec;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #e91e63;
+        }
+
+        #slide5 .structure-item h3 {
+            color: #c2185b;
+            font-size: 1.6em;
+            margin-bottom: 10px;
+        }
+
+        #slide5 .structure-item p {
+            color: #555;
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+
+        /* Slide 6 */
+        #slide6 {
+            background: linear-gradient(135deg, #e1bee7 0%, #f3e5f5 100%);
+        }
+
+        #slide6 .content {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            max-width: 1000px;
+        }
+
+        #slide6 h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3.2em;
+            color: #7b1fa2;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        #slide6 .example {
+            background: #f3e5f5;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #ab47bc;
+        }
+
+        #slide6 .example h3 {
+            color: #7b1fa2;
+            font-size: 1.7em;
+            margin-bottom: 10px;
+        }
+
+        #slide6 .example p {
+            color: #555;
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+
+        /* Slide 7 */
+        #slide7 {
+            background: linear-gradient(135deg, #b2dfdb 0%, #e0f2f1 100%);
+        }
+
+        #slide7 .content {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            max-width: 1000px;
+        }
+
+        #slide7 h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3em;
+            color: #00796b;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        #slide7 .characteristic {
+            background: #e0f2f1;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        #slide7 .characteristic .icon {
+            font-size: 3em;
+            margin-right: 20px;
+            min-width: 60px;
+        }
+
+        #slide7 .characteristic .text {
+            flex: 1;
+        }
+
+        #slide7 .characteristic h3 {
+            color: #00796b;
+            font-size: 1.5em;
+            margin-bottom: 5px;
+        }
+
+        #slide7 .characteristic p {
+            color: #555;
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+
+        /* Slide 8 - Final */
+        #slide8 {
+            background: linear-gradient(135deg, #ffd1dc 0%, #e1bee7 50%, #b3e5fc 100%);
+            text-align: center;
+        }
+
+        #slide8 h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 5em;
+            font-weight: 700;
+            color: #d81b60;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        #slide8 .icon {
+            font-size: 120px;
+            margin: 40px 0;
+        }
+
+        #slide8 p {
+            font-size: 1.8em;
+            color: #7b1fa2;
+            font-weight: 500;
+        }
+
+        /* Navigation */
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.2em;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            color: #d81b60;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #d81b60;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <!-- Slide 1: Portada -->
+        <div class="slide active" id="slide1">
+            <div class="icon">📚</div>
+            <h1>El Texto Instructivo</h1>
+            <p class="subtitle">Guía completa para entender y crear instructivos efectivos</p>
+        </div>
+
+        <!-- Slide 2: ¿Qué es un instructivo? -->
+        <div class="slide" id="slide2">
+            <div class="content">
+                <div class="icon">📖</div>
+                <h2>¿Qué es un Instructivo?</h2>
+                <p>Un instructivo es un documento que proporciona instrucciones detalladas y precisas para realizar una tarea o actividad específica. Su objetivo es guiar al lector a través de un proceso o procedimiento, asegurando que se realice de manera correcta y segura.</p>
+                <div style="text-align: center; font-size: 3em; margin-top: 30px; opacity: 0.7;">
+                    📝 ✅ 📋 🔍
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Función del instructivo -->
+        <div class="slide" id="slide3">
+            <div class="content">
+                <div style="text-align: center; font-size: 4em; margin-bottom: 20px;">🎯</div>
+                <h2>Función del Instructivo</h2>
+                <ul>
+                    <li><strong>Proporcionar instrucciones claras y precisas</strong> para guiar al lector paso a paso</li>
+                    <li><strong>Reducir errores y riesgos:</strong> al seguir las instrucciones del instructivo, se reducen los errores y riesgos asociados con la tarea o actividad</li>
+                    <li><strong>Aumentar la eficiencia y productividad:</strong> el instructivo ayuda a realizar la tarea de manera más eficiente y productiva</li>
+                    <li><strong>Mejorar la calidad y consistencia:</strong> el instructivo asegura que la tarea se realice de manera consistente y con calidad</li>
+                </ul>
+                <div style="text-align: center; font-size: 2.5em; margin-top: 25px; opacity: 0.6;">
+                    💡 🚀 ⭐
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Estructura del instructivo (Parte 1) -->
+        <div class="slide" id="slide4">
+            <div class="content">
+                <div style="text-align: center; font-size: 4em; margin-bottom: 20px;">📐</div>
+                <h2>Estructura del Instructivo (I)</h2>
+                <div class="structure-item">
+                    <h3>📌 1. Título y Objetivo</h3>
+                    <p>El título debe ser claro y conciso, y el objetivo debe estar definido.</p>
+                </div>
+                <div class="structure-item">
+                    <h3>🔧 2. Materiales y Herramientas Necesarias</h3>
+                    <p>Se deben enumerar los materiales y herramientas necesarias para realizar la tarea.</p>
+                </div>
+                <div class="structure-item">
+                    <h3>👣 3. Instrucciones Paso a Paso</h3>
+                    <p>Las instrucciones deben ser claras y precisas, y deben seguir un orden lógico.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Estructura del instructivo (Parte 2) -->
+        <div class="slide" id="slide5">
+            <div class="content">
+                <div style="text-align: center; font-size: 4em; margin-bottom: 20px;">📊</div>
+                <h2>Estructura del Instructivo (II)</h2>
+                <div class="structure-item">
+                    <h3>⚠️ 4. Advertencias y Precauciones</h3>
+                    <p>Se deben incluir advertencias y precauciones para evitar errores y riesgos.</p>
+                </div>
+                <div class="structure-item">
+                    <h3>🖼️ 5. Imágenes y Diagramas</h3>
+                    <p>Pueden ayudar a clarificar las instrucciones y hacerlas más fáciles de entender.</p>
+                </div>
+                <div class="structure-item">
+                    <h3>✔️ 6. Verificación y Evaluación</h3>
+                    <p>Se deben incluir pasos para verificar y evaluar el resultado de la tarea.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Ejemplos de instructivos -->
+        <div class="slide" id="slide6">
+            <div class="content">
+                <div style="text-align: center; font-size: 4em; margin-bottom: 20px;">💼</div>
+                <h2>Ejemplos de Instructivos</h2>
+                <div class="example">
+                    <h3>🔌 Manuales de Instrucciones para Electrodomésticos</h3>
+                    <p>Los manuales de instructivos para electrodomésticos proporcionan instrucciones detalladas para su uso y mantenimiento.</p>
+                </div>
+                <div class="example">
+                    <h3>🍳 Recetas de Cocina</h3>
+                    <p>Son un tipo de instructivo que proporciona instrucciones para preparar un plato específico.</p>
+                </div>
+                <div class="example">
+                    <h3>🪑 Instructivos para Ensamblar Muebles</h3>
+                    <p>Los instructivos para ensamblar muebles proporcionan instrucciones detalladas para ensamblar y montar muebles.</p>
+                </div>
+                <div style="text-align: center; font-size: 2.5em; margin-top: 20px; opacity: 0.6;">
+                    📱 🏠 🎮
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Características del texto instructivo -->
+        <div class="slide" id="slide7">
+            <div class="content">
+                <div style="text-align: center; font-size: 4em; margin-bottom: 20px;">⭐</div>
+                <h2>Características Principales</h2>
+                <div class="characteristic">
+                    <div class="icon">✍️</div>
+                    <div class="text">
+                        <h3>Lenguaje Claro y Directo</h3>
+                        <p>Utiliza un vocabulario sencillo y preciso que sea fácil de comprender para el lector.</p>
+                    </div>
+                </div>
+                <div class="characteristic">
+                    <div class="icon">🎯</div>
+                    <div class="text">
+                        <h3>Secuencia Ordenada</h3>
+                        <p>Los pasos deben seguir un orden lógico y cronológico para facilitar su ejecución.</p>
+                    </div>
+                </div>
+                <div class="characteristic">
+                    <div class="icon">👁️</div>
+                    <div class="text">
+                        <h3>Apoyo Visual</h3>
+                        <p>Incluye imágenes, diagramas o ilustraciones que complementen las instrucciones escritas.</p>
+                    </div>
+                </div>
+                <div class="characteristic">
+                    <div class="icon">⚡</div>
+                    <div class="text">
+                        <h3>Objetividad</h3>
+                        <p>Se enfoca en los hechos y procedimientos sin incluir opiniones personales.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Gracias -->
+        <div class="slide" id="slide8">
+            <div class="content">
+                <div style="text-align: center; font-size: 5em; margin-bottom: 25px;">✨</div>
+                <h2 style="color: #d81b60; text-align: center; margin-bottom: 30px;">Conclusión</h2>
+                <p style="font-size: 1.4em; color: #333; line-height: 1.8; text-align: justify; margin-bottom: 40px;">
+                    El texto instructivo es una herramienta fundamental para comunicar procedimientos de manera clara y efectiva. Su estructura organizada, lenguaje preciso y uso de elementos visuales facilitan la comprensión y ejecución de tareas, reduciendo errores y optimizando resultados. Dominar la creación de instructivos es esencial en múltiples ámbitos de nuestra vida cotidiana y profesional.
+                </p>
+                <h2 style="color: #d81b60; text-align: center; font-size: 3.5em;">Gracias por su Atención</h2>
+                <div style="text-align: center; font-size: 3em; margin-top: 30px; opacity: 0.6;">
+                    📚 💼 📝
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Anterior</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Siguiente →</button>
+    </div>
+
+    <!-- Slide Counter -->
+    <div class="slide-counter">
+        <span id="currentSlide">1</span> / <span id="totalSlides">8</span>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+
+            document.getElementById('currentSlide').textContent = index + 1;
+
+            // Update button states
+            document.getElementById('prevBtn').disabled = index === 0;
+            document.getElementById('nextBtn').disabled = index === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            currentSlideIndex += direction;
+            if (currentSlideIndex < 0) currentSlideIndex = 0;
+            if (currentSlideIndex >= totalSlides) currentSlideIndex = totalSlides - 1;
+            showSlide(currentSlideIndex);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowLeft') changeSlide(-1);
+            if (event.key === 'ArrowRight') changeSlide(1);
+        });
+
+        // Initialize
+        showSlide(0);
+    </script>
+</body>
+</html>
